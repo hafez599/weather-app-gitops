@@ -15,7 +15,8 @@ spec:
         app: auth-pods
     spec:
       containers:
-      - name: auth-container
-        image: auth:latest
-        ports:
-        - containerPort: 8080
+        - name: auth-container
+          image: auth:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
