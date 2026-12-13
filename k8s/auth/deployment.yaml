@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-deployment
+  labels:
+    app: auth-pods
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: auth-pods
+  template:
+    metadata:
+      labels:
+        app: auth-pods
+    spec:
+      containers:
+      - name: auth-container
+        image: auth:latest
+        ports:
+        - containerPort: 8080
