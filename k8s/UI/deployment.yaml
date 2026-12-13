@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ui-deployment
+  labels:
+    app: ui-pods
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ui-pods
+  template:
+    metadata:
+      labels:
+        app: ui-pods
+    spec:
+      containers:
+        - name: ui-container
+          image: ui:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
