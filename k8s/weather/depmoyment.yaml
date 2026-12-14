@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weather-deployment
+  labels:
+    app: weather-pods
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: weather-pods
+  template:
+    metadata:
+      labels:
+        app: weather-pods
+    spec:
+      containers:
+        - name: weather-container
+          image: backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: DB_HOST
+              value: mysql
+            - name: APIKEY
+              value: 705465e5cbmsh1f6df5bd23e41d3p14b1eajsnae22f3f7d188
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: skyops-db-auth
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: skyops-db-auth
+                  key: auth-password
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: skyops-db-auth
+                  key: DB_NAME
+            - name: DB_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: skyops-db-auth
+                  key: DB_PORT
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: skyops-db-auth
+                  key: SECRET_KEY
