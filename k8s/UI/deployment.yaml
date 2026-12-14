@@ -15,8 +15,18 @@ spec:
         app: ui-pods
     spec:
       containers:
-        - name: ui-container
-          image: ui:latest
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 3000
+      - name: ui-container
+        image: ui:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+          - containerPort: 3000
+        env:
+          - name: AUTH_HOST
+            value: auth-service
+          - name: AUTH_PORT
+            value: "8080"
+          - name: SECRET_KEY
+            valueFrom:
+              secretKeyRef:
+                name: skyops-db-auth
+                key: SECRET_KEY
